@@ -1,0 +1,38 @@
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uav-acar-sionna"
+version = "1.0.0"
+description = "UAV + ACAR Sionna integration - Phase 1 production repository"
+requires-python = ">=3.9"
+dependencies = [
+    "tensorflow>=2.13",
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+sionna = [
+    "sionna>=1.2.1",
+]
+
+all = [
+    "tensorflow>=2.13",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "sionna>=1.2.1",
+    "matplotlib>=3.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
