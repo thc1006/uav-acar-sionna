@@ -56,3 +56,7 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local-only files (keep out of remote)
+CLAUDE.md
+.claude/

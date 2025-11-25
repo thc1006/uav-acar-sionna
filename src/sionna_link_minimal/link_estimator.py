@@ -87,7 +87,7 @@ def _add_rayleigh_awgn(
     # Rayleigh fading coefficient h ~ CN(0,1)
     real = rng.normal(shape=tf.shape(x), dtype=tf.float32)
     imag = rng.normal(shape=tf.shape(x), dtype=tf.float32)
-    h = tf.cast((real + 1j * imag) / tf.sqrt(2.0), tf.complex64)
+    h = tf.complex(real, imag) / tf.cast(tf.sqrt(2.0), tf.complex64)
 
     # Scale noise to achieve desired SNR per symbol.
     # For unit-power BPSK symbols and unit-variance channel, the
@@ -96,7 +96,7 @@ def _add_rayleigh_awgn(
     noise_sigma = tf.sqrt(1.0 / (2.0 * snr_linear))
     n_real = rng.normal(shape=tf.shape(x), dtype=tf.float32)
     n_imag = rng.normal(shape=tf.shape(x), dtype=tf.float32)
-    n = tf.cast(noise_sigma * (n_real + 1j * n_imag), tf.complex64)
+    n = tf.complex(n_real, n_imag) * tf.cast(noise_sigma, tf.complex64)
 
     y = h * x + n
     return y, h
